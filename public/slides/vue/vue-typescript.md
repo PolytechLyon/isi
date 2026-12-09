@@ -36,11 +36,13 @@ L'attribut `lang="ts"` de `<script>` dans le SFC permet d'utiliser TypeScript da
   import type { Position } from './types';
   import AppButton from './AppButton.vue';
   const positions: Ref<Position[]> = ref([]);
-  document.addEventListener('click', (p: MouseEvent) => positions.value.push(p));
+  document.addEventListener('click',
+    (p: MouseEvent) => positions.value.push(p));
 </script>
 
 <template>
-  <AppButton v-for="(position, key) in positions" :position :key />
+  <AppButton  v-for="(position, key) in positions"
+    :position :key />
 </template>
 ```
 
@@ -57,7 +59,10 @@ L'attribut `lang="ts"` de `<script>` dans le SFC permet d'utiliser TypeScript da
 <script lang="ts" setup>
   import type { Position, Style } from './types'
   const { position } = defineProps<{ position: Position }>();
-  const style: Style = { left: `${position.x}px`, top: `${position.y}px` };
+  const style: Style = {
+    left: `${position.x}px`,
+    top: `${position.y}px`,
+  };
   const remove = (e: Event) => (e.target as HTMLElement).remove();
 </script>
 <template>
