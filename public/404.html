@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Page introuvable</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style/main.css">
+    <script>
+        const { pathname, search, hash } = location;
+        if (pathname.length > 1 && pathname.endsWith("/")) {
+            const newPath = [
+                pathname.slice(0, -1),
+                search,
+                hash,
+            ].join("");
+            location.replace(newPath);
+        }
+    </script>
+</head>
+
+<body>
+    <p>Page introuvable.</p>
+</body>
+
+</html>
