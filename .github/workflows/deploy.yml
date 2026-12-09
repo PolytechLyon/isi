@@ -1,8 +1,6 @@
 name: Deploy slides to Github Pages
 
 on:
-  push:
-    branches: [ "master" ]
   repository_dispatch:
   workflow_dispatch:
 
