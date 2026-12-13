@@ -10,8 +10,6 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: resolve(dirname, "index.html"),
-                1: resolve(dirname, "1.html"),
-                404: resolve(dirname, "404.html"),
             },
         },
     },
