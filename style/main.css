@@ -2,6 +2,7 @@
 @import "reveal.js/dist/reveal.css";
 @import "reveal.js/dist/theme/solarized.css";
 @import "reveal.js/plugin/highlight/monokai.css";
+@import "./step-animation.css";
 
 :root {
     --r-heading-color: #d33682;

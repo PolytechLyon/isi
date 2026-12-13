@@ -123,12 +123,47 @@ function prepareEvalConsole() {
     evalConsole.element.addEventListener("click", evalConsole.close);
 }
 
+/*
+ * Step animations: a `.step-animation` element is drawn once and driven by the
+ * `.fragment.step` markers of its slide. The current step is the number of
+ * visible markers (0 before the first one). A descendant with `data-on="1,3"`
+ * gets the `on` class at steps 1 and 3; with `data-late="1"`, it changes late at
+ * step 1, whether it enters (e.g. a server response) or leaves (e.g. a view
+ * that stays until the response replaces it). Delays only apply when moving
+ * forward.
+ */
+function parseSteps(steps) {
+    return steps ? steps.split(',').map(Number) : [];
+}
+
+function updateStepAnimations(slide, forward) {
+    if (!slide) return;
+    const step = slide.querySelectorAll('.fragment.step.visible').length;
+    slide.querySelectorAll('.step-animation').forEach(animation => {
+        animation.dataset.step = step;
+        animation.querySelectorAll('[data-on]').forEach(element => {
+            const on = parseSteps(element.dataset.on).includes(step);
+            const late = forward && parseSteps(element.dataset.late).includes(step);
+            element.classList.toggle('late', late);
+            element.classList.toggle('on', on);
+        });
+    });
+}
+
+function prepareStepAnimations() {
+    Reveal.on('fragmentshown', event => updateStepAnimations(event.fragment.closest('section'), true));
+    Reveal.on('fragmenthidden', event => updateStepAnimations(event.fragment.closest('section'), false));
+    Reveal.on('slidechanged', event => updateStepAnimations(event.currentSlide, false));
+    document.querySelectorAll('.reveal section').forEach(slide => updateStepAnimations(slide, false));
+}
+
 Reveal.initialize({
     hash: true,
     plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ],
     navigationMode: 'linear',
 }).then(() => {
     prepareEvalConsole();
+    prepareStepAnimations();
     document.querySelectorAll('.reveal section [data-code-example]').forEach(createDemoFrame);
     document.querySelectorAll('.reveal section pre code').forEach(createCodeIcons);
     Reveal.sync();

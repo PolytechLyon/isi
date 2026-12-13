@@ -1,0 +1,27 @@
+/* Step animations (see `updateStepAnimations` in src/main.js) */
+
+.step-animation [data-on] {
+    transition: opacity .4s ease, transform .4s ease;
+}
+
+.step-animation [data-on]:not(.on) {
+    opacity: 0;
+}
+
+.step-animation [data-on].late {
+    transition-delay: 1s;
+}
+
+/* Removed from the layout when off, so another element can take its place */
+.step-animation .swap[data-on]:not(.on) {
+    display: none;
+}
+
+/* Slide in from the given side when turned on */
+.step-animation .from-left[data-on]:not(.on) {
+    transform: translateX(-1.5em);
+}
+
+.step-animation .from-right[data-on]:not(.on) {
+    transform: translateX(1.5em);
+}
