@@ -1,10 +1,18 @@
 # AGENTS.md
 
-Course slides for "Ingénierie des Systèmes d'Information" (front-end development: HTML, JavaScript, DOM, Vue.js), built with reveal.js and Vite. Slide content is in French.
+Slides for three courses, built with reveal.js and Vite. The content is in French.
+
+- ISI (`index.html`), Ingénierie des Systèmes d'Information: front-end development with Vue.js, and an introduction to Nuxt 4.
+- ISI 1 (`isi1.html`), Ingénierie des Systèmes d'Information I: front-end development (HTML, JavaScript, DOM, Vue.js).
+- ISI 2 (`isi2.html`), Ingénierie des Systèmes d'Information II: front-end development with Nuxt 4.
+
+The three decks live in one repository because they share slides. For now they are almost identical: only their intro differs, and the Nuxt content is not written yet. They will diverge as course-specific chapters are added, but some slides will always stay in common.
 
 ## Layout
 
-- `index.html` lists the slides in presentation order, one `<section data-markdown="slides/<chapter>/<slide>.md">` per slide, grouped by chapter.
+- Each top-level HTML file (`index.html`, `isi1.html`, `isi2.html`) is one deck. It lists the slides in presentation order, one `<section data-markdown="slides/<chapter>/<slide>.md">` per slide, grouped by chapter.
+- The decks share chapters. Each has its own intro (`intro/`, `intro-isi1/`, `intro-isi2/`), so editing any other chapter changes every deck that includes it.
+- `npm run build` builds only `index.html` (see `vite.config.mjs`). This is on purpose. Each deck is built in its own GitHub repository and published on that repository's GitHub Pages site. The slide sources stay in this repository. For ISI 1 and ISI 2, the deck repository's GitHub Actions workflow checks out the `master` branch of this repository, replaces `index.html` with the deck's file (`isi1.html` or `isi2.html`), then builds. For example, `deploy-from-isi.yml` in `PolytechLyon/isi1` runs `mv isi1.html index.html` and builds with `BASE=/isi1/`. Don't add the other decks to the Vite build inputs. `.github/workflows/deploy.yml` in this repository deploys the ISI deck as is.
 - `public/slides/<chapter>/*.md`: the slide content (Markdown with reveal.js fragments).
 - `public/code/<example>/`: runnable live examples (`index.html`, `script.js`, `style.css`). A slide embeds one with `<div data-code-example="<example>">`, which `src/main.js` turns into an iframe plus links to GitHub and to the standalone page.
 - Classes on code blocks in slides: `not-runnable` hides the "evaluate" button on JavaScript snippets; `fix` is a styling class defined in `style/main.css`.
