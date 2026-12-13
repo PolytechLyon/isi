@@ -12,7 +12,7 @@
   "license": "ISC",
   "description": "Ingénierie des Systèmes d'Information",
   "devDependencies": {
-    "vite": "^5.4.10"
+    "vite": "^8.4.2"
   },
   "dependencies": {
     "reveal.js": "^5.1.0"
