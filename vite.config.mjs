@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 const dirname = import.meta.dirname;
 
 export default defineConfig({
-    base: process.env.CI ? '/isi/' : undefined,
+    base: process.env.BASE,
     build: {
         chunkSizeWarningLimit: 2048,
         rollupOptions: {

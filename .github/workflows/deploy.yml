@@ -35,6 +35,8 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run build
+        env:
+            BASE: /isi/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
