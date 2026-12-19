@@ -71,8 +71,25 @@
     width: fit-content;
 }
 
+@keyframes from-left {
+    from { transform: translateX(-1.5em); opacity: 0; }
+}
+
+@keyframes from-right {
+    from { transform: translateX(1.5em); opacity: 0; }
+}
+
+.reveal section .fragment.visible .from-left {
+    animation: from-left .4s backwards;
+}
+
+.reveal section .fragment.visible .from-right {
+    animation: from-right .4s backwards;
+}
+
 .reveal section .fragment.visible .deferred {
     transition-delay: 1s;
+    animation-delay: 1s;
 }
 
 .reveal section [data-code-example] {
