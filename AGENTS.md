@@ -16,6 +16,24 @@ The three decks live in one repository because they share slides. For now they a
 - `public/slides/<chapter>/*.md`: the slide content (Markdown with reveal.js fragments).
 - `public/code/<example>/`: runnable live examples (`index.html`, `script.js`, `style.css`). A slide embeds one with `<div data-code-example="<example>">`, which `src/main.js` turns into an iframe plus links to GitHub and to the standalone page.
 - Classes on code blocks in slides: `not-runnable` hides the "evaluate" button on JavaScript snippets; `fix` is a styling class defined in `style/main.css`.
+- `src/components/`: custom elements (web components) that slides can use as HTML tags. See "Components" below.
+
+## Components
+
+Each component in `src/components/` is a pair of files: `<name>.html` holds the shadow DOM template (a `<style>` block and the markup with its `<slot>` elements), and `<name>.js` imports it with `?raw`, attaches it to a shadow root, and calls `customElements.define`. `src/components/index.js` imports every component, and `src/main.js` imports `./components`, so all decks get them.
+
+- `<browser-frame>` draws a browser window next to a server icon. The `url` attribute sets the text in the address bar. The `content` slot fills the window; the `network` slot goes between the window and the server (request and response labels).
+- `<mini-website>` draws a page with a fixed header and sidebar. Its default slot fills the main area. It is meant to go in the `content` slot of `<browser-frame>`.
+
+Both are used in `public/slides/vue-router/vue-multipage-animation.md` and `vue-spa-animation.md`.
+
+When working with components:
+
+- Register a new component by importing it in `src/components/index.js`. A `<script>` in a slide does not run, because the reveal.js Markdown plugin inserts slides with `innerHTML`. The template must live under `src/`, because Vite does not process `?raw` imports from `public/`.
+- Always write an opening and a closing tag; custom elements cannot be self-closing. `<mini-website />` is read as an opening tag, and the whitespace that follows ends up in the slot.
+- In a slide, don't put a component's opening and closing tags alone on one line (`<browser-frame></browser-frame>`): Markdown wraps that line in a `<p>`. Put the tags on separate lines, or put the element directly inside a `<div>` block with no blank line between them.
+- Slotted content stays in the slide's DOM, so reveal.js classes (`fragment`, `deferred`, `from-left`, `from-right`) and inline styles work on it. Page styles (the theme, reveal.js's reset) apply to slotted content and override `::slotted()` rules from the template, so style slotted elements from the slide when needed.
+- A slotted element fills its slot because the template makes the slot's container a flex column and gives slotted elements `flex: 1`. Keep that pattern when adding slots that should be filled.
 
 ## Conventions
 

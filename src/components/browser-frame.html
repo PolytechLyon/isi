@@ -1,0 +1,63 @@
+<style>
+    pre {
+        width: 100%;
+        padding-top: 3px;
+        margin: 0;
+        display: block;
+        position: relative;
+        text-align: left;
+        font-size: 0.55em;
+        font-family: var(--r-code-font);
+        line-height: 1.2em;
+        word-wrap: break-word;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .browser {
+        display: flex;
+        flex-direction: column;
+        height: 300px;
+        width: 300px;
+        background-color: white;
+        color: black;
+        font-size: .5em;
+    }
+
+    .browser-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        margin: 4px;
+    }
+
+    slot[name="content"]::slotted(*) {
+        flex: 1;
+    }
+
+    .network {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 5em;
+    }
+
+    .server {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 128px;
+    }
+</style>
+<div style="display: flex; flex-direction: row">
+    <div class="browser">
+        <pre> • • • <span class="url"></span></pre>
+        <div class="browser-content">
+            <slot name="content"></slot>
+        </div>
+    </div>
+    <div class="network">
+        <slot name="network"></slot>
+    </div>
+    <div class="server">🖥</div>
+</div>
